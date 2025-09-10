@@ -8,22 +8,47 @@ document.addEventListener('DOMContentLoaded', () => {
     let errorMessage = '';
 
     switch (fieldName) {
-      //     case "firstName":
-      //         if () { }
-      //         else { }
-      //         break;
-      //     case "lastName":
-      //         if () { }
-      //         else { }
-      //         break;
-      //     case "email":
-      //         if () { }
-      //         else { }
-      //         break;
-      //     case "phone":
-      //         if () { }
-      //         else { }
-      //         break;
+      case 'firstName':
+        if (value.length === 0) {
+          errorMessage = 'First name is required';
+        } else if (value.length > 50) {
+          errorMessage = 'First name must be less than 50 characters';
+        } else if (value.length < 2) {
+          errorMessage = 'First name must be 2 or more characters';
+        } else {
+          errorMessage = 'First name must only include letters';
+        }
+        break;
+
+      case 'lastName':
+        if (value.length === 0) {
+          errorMessage = 'First name is required';
+        } else if (value.length > 50) {
+          errorMessage = 'First name must be less than 50 characters';
+        } else if (value.length < 2) {
+          errorMessage = 'First name must be 2 or more characters';
+        } else {
+          errorMessage = 'First name must only include letters';
+        }
+        break;
+
+      case 'email':
+        if (value.length === 0) {
+          errorMessage = 'Email address is required';
+        } else {
+          errorMessage = 'Please enter a valid email address';
+        }
+        break;
+
+      case 'phone':
+        if (value.length === 0) {
+          errorMessage = 'Phone number is required';
+        } else {
+          errorMessage =
+            'Please enter a valid phone number (format: 123-456-7890)';
+        }
+        break;
+
       default:
         errorMessage = `Invalid ${fieldName}`;
     }
@@ -45,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
       input.classList.remove('is-valid');
       input.classList.add('is-invalid');
     }
-    // add error message function
+    setErrorMessage(fieldName, value, errorElement);
     validationState[fieldName] = isValid;
     console.log(validationState);
   }

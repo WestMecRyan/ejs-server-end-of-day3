@@ -1,45 +1,64 @@
-const express = require("express");
-const fs = require("fs");
-const path = require("path");
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded());
-app.use(express.static("public"));
-app.set("view engine", "ejs");
-const userDBfilePath = path.join(__dirname, "data", "usersDB.json");
+app.use(express.static('public'));
+app.set('view engine', 'ejs');
+const userDBfilePath = path.join(__dirname, 'data', 'usersDB.json');
 const PORT = 3000;
 
-app.get("/", (req, res) => {
-  res.render("index", {
-    text: "Hello",
-    message: "friends",
+const readUsers = () => {
+  try {
+    return JSON.parse(fs.readFileSync(userDBfilePath, 'utf8'));
+  } catch (e) {
+    console.log('no users file found, initializing empty array');
+    return [];
+  }
+};
+
+const writeUsers = (users) => {
+  const dataDir = path.dirname(userDBfilePath);
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
+  // write file code
+  fs.writeFileSync(userDBfilePath, JSON.stringify(users, null, 2));
+};
+
+app.get('/', (req, res) => {
+  res.render('index', {
+    text: 'Hello',
+    message: 'friends',
   });
 });
 
-app.get("/form", (req, res) => {
-  res.render("form");
+app.get('/form', (req, res) => {
+  res.render('form');
 });
 
-app.get("/users/list", (req, res) => {
-  const users = JSON.parse(fs.readFileSync(userDBfilePath, "utf8"));
-  res.render("usersList", { users });
+app.get('/users/list', (req, res) => {
+  const users = readUsers();
+  res.render('usersList', { users });
 });
 
-app.post("/form/new", (req, res) => {
-  console.log("received data", req.body);
-  const users = JSON.parse(fs.readFileSync(userDBfilePath, "utf8"));
+app.post('/form/new', (req, res) => {
+  console.log('received data', req.body);
+  const users = readUsers();
   const newUser = {
     firstName: req.body.firstName,
     email: req.body.email,
     phone: req.body.phone,
   };
   users.push(newUser);
-  fs.writeFileSync(userDBfilePath, JSON.stringify(users, null, 2));
+  // placeholder
+  writeUsers(users);
   res.json({
     success: true,
-    message: "data added to database,",
+    message: 'data added to database,',
     data: req.body,
-    redirectTo: "/users/list",
+    redirectTo: '/users/list',
   });
 });
 

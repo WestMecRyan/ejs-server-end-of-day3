@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await response.json();
       console.log('data received from server', data.data);
       if (data.success && data.redirectTo) {
-        window.location.replace(data.directTo);
+        window.location.replace(data.redirectTo);
       }
     } catch (err) {
       console.log('There was a problem', err);
